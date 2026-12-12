@@ -1,14 +1,8 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, DM_Sans, DM_Serif_Display } from "next/font/google";
+import { JetBrains_Mono, DM_Sans, DM_Serif_Display } from "next/font/google";
 import "./globals.css";
 import { ViewModeProvider } from "@/lib/ViewMode";
 import { LanguageProvider } from "@/lib/Language";
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  display: "swap",
-});
 
 const jetbrains = JetBrains_Mono({
   variable: "--font-mono-jb",
@@ -19,8 +13,6 @@ const jetbrains = JetBrains_Mono({
 const dmSans = DM_Sans({
   variable: "--font-dm-sans",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "700"],
-  style: ["normal", "italic"],
   display: "swap",
 });
 
@@ -28,27 +20,19 @@ const dmSerif = DM_Serif_Display({
   variable: "--font-dm-serif",
   subsets: ["latin"],
   weight: ["400"],
-  style: ["normal", "italic"],
   display: "swap",
 });
 
+const title = "Benjamín Schindler · Senior AI Engineer at Itaú";
+const description =
+  "I build secure multi-agent systems at Itaú and study how language models store and transfer facts. Research, projects and experience in Santiago, Chile.";
+
 export const metadata: Metadata = {
-  title: "Benjamin Schindler · CTO & AI Engineer",
-  description:
-    "CTO at Doctor911 · MSc Data Science · Building agentic systems, RAG, and production AI. Interactive portfolio with animated visualizations.",
+  title,
+  description,
   metadataBase: new URL("https://benjaminschindler.vercel.app"),
-  openGraph: {
-    title: "Benjamin Schindler · CTO & AI Engineer",
-    description:
-      "Interactive portfolio: animated multi-agent graph, time-series forecasting, NL→SQL pipeline, and a live thesis scatter on geometric LLM filtering.",
-    type: "website",
-    locale: "en_US",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Benjamin Schindler · CTO & AI Engineer",
-    description: "Interactive portfolio with animated AI/ML visualizations.",
-  },
+  openGraph: { title, description, type: "website", locale: "en_US", alternateLocale: "es_CL" },
+  twitter: { card: "summary_large_image", title, description },
   robots: { index: true, follow: true },
 };
 
@@ -58,7 +42,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${jetbrains.variable} ${dmSans.variable} ${dmSerif.variable} concise h-full antialiased`}
+      className={`${jetbrains.variable} ${dmSans.variable} ${dmSerif.variable} h-full antialiased`}
     >
       <head>
         <style
@@ -71,7 +55,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col bg-[var(--background)] text-[var(--foreground)]">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-[var(--accent)] focus:text-black focus:px-3 focus:py-1.5 focus:rounded"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-[var(--accent)] focus:text-background focus:px-3 focus:py-1.5 focus:rounded"
         >
           Skip to content
         </a>

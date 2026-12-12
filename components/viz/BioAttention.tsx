@@ -26,7 +26,7 @@ type Segment = { kind: "text"; text: string } | { kind: "token"; text: string; i
 
 type Pos = { cx: number; topY: number; botY: number; w: number; h: number };
 
-const HEAD_COLORS = [palette.cyan, palette.orange, palette.magenta] as const;
+const HEAD_COLORS = [palette.text, palette.vermilion, palette.ochre] as const;
 const QUERY_INTERVAL_MS = 1700;
 
 export function BioAttention({ text, tokens, className }: Props) {

@@ -8,6 +8,8 @@ test("Doctor911 overview accepts documented products as well as legacy agent fac
     "Experience: Doctor911 systems include OneClinik video consultations and PrexX web agents.",
     "Experience: Doctor911 products include PrexX agents and OneClinik video consultations.",
     "Experience: Doctor911’s PrexX agents support catalog search, authenticated support, and exam recommendations.",
+    "The web agent helps visitors find lab tests.",
+    "El agente web permite consultar pedidos.",
     "He built four WhatsApp agents using LangGraph.",
     "He built an internal RAG assistant.",
   ]) assert.equal(mentionsDoctor911System(text), true, text);

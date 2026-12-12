@@ -1,110 +1,53 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import { profileStatic } from "@/lib/cvData";
 
-export const runtime = "edge";
-export const alt = "Benjamin Schindler · CTO & AI Engineer";
+export const alt = "Benjamín Schindler · Senior AI Engineer at Itaú";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default async function OpenGraphImage() {
+  // ImageResponse needs a JPEG version of the WebP used in the hero.
+  const andes = await readFile(join(process.cwd(), "app/andes-social.jpg"), "base64");
+
   return new ImageResponse(
     (
       <div
         style={{
           width: "100%",
           height: "100%",
+          padding: "72px 32px 72px 72px",
           display: "flex",
-          flexDirection: "column",
-          background: "#0f172a",
-          backgroundImage:
-            "radial-gradient(ellipse at top right, rgba(52, 153, 205, 0.18) 0%, transparent 55%), linear-gradient(to bottom, #0f172a 0%, #0a0f1c 100%)",
-          color: "#f1f5f9",
-          padding: 80,
-          fontFamily: "ui-sans-serif, system-ui, sans-serif",
+          alignItems: "center",
+          background: "#fff",
+          color: "#211f1b",
         }}
       >
         <div
           style={{
             display: "flex",
-            alignItems: "center",
-            gap: 12,
-            fontSize: 18,
-            color: "#cbd5e1",
-            textTransform: "uppercase",
-            letterSpacing: "0.18em",
-          }}
-        >
-          <div
-            style={{
-              width: 10,
-              height: 10,
-              borderRadius: 999,
-              background: "#3499cd",
-            }}
-          />
-          Benjamin Schindler
-        </div>
-
-        <div
-          style={{
-            flex: 1,
-            display: "flex",
             flexDirection: "column",
-            justifyContent: "center",
-          }}
-        >
-          <div
-            style={{
-              fontSize: 96,
-              fontWeight: 600,
-              lineHeight: 1.05,
-              letterSpacing: "-0.02em",
-              display: "flex",
-            }}
-          >
-            Benjamin Schindler
-          </div>
-          <div
-            style={{
-              fontSize: 34,
-              color: "#cbd5e1",
-              marginTop: 18,
-              display: "flex",
-            }}
-          >
-            CTO · AI Engineer · MSc Data Science
-          </div>
-          <div
-            style={{
-              fontSize: 24,
-              color: "#94a3b8",
-              marginTop: 10,
-              display: "flex",
-            }}
-          >
-            Agentic systems · RAG · Production AI
-          </div>
-        </div>
-
-        <div
-          style={{
-            display: "flex",
             justifyContent: "space-between",
-            alignItems: "flex-end",
-            fontSize: 18,
-            color: "#94a3b8",
-            textTransform: "uppercase",
-            letterSpacing: "0.16em",
+            height: "100%",
+            width: 424,
           }}
         >
-          <div style={{ display: "flex" }}>
-            Santiago, Chile · GMT−3
+          <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 25 }}>
+            <div style={{ width: 18, height: 18, borderRadius: 9, background: "#df4814" }} />
+            Santiago, Chile
           </div>
-          <div style={{ display: "flex", color: "#5db5e0" }}>
-            benjaminschindler.vercel.app
+          <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
+            <div style={{ fontSize: 90, lineHeight: 1.04, letterSpacing: "-0.05em" }}>
+              {profileStatic.name}
+            </div>
+            <div style={{ fontSize: 32 }}>Senior AI Engineer at Itaú</div>
           </div>
+          <div style={{ fontSize: 22, color: "#46443e" }}>benjaminschindler.vercel.app</div>
         </div>
+        <img alt="" src={`data:image/jpeg;base64,${andes}`} width={672} height={448} />
       </div>
     ),
-    { ...size },
+    size,
   );
 }

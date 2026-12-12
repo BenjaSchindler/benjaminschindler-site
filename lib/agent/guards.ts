@@ -77,7 +77,7 @@ export function sanitizeMessages(raw: unknown): ChatTurn[] | null {
       role === "assistant"
         ? 2_000
         : content.startsWith(JD_PREFIX)
-          ? LIMITS.maxJdChars
+          ? LIMITS.maxJdChars + JD_PREFIX.length + 1
           : LIMITS.maxUserMessageChars;
     turns.push({ role, content: content.slice(0, max) });
   }

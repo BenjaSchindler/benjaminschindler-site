@@ -5,10 +5,10 @@
 \usepackage{geometry,enumitem,titlesec,parskip,microtype}
 \usepackage[hidelinks]{hyperref}
 \geometry{left=0.5in,right=0.5in,top=0.4in,bottom=0.4in}
-\titlespacing*{\section}{0pt}{7pt}{3pt}
+\titlespacing*{\section}{0pt}{6pt}{2pt}
 \titleformat{\section}{\normalfont\large\bfseries}{}{0pt}{}
-\setlist[itemize]{leftmargin=12pt,topsep=2pt,parsep=0pt,itemsep=1pt}
-\setlist[itemize,2]{label=--,leftmargin=10pt,topsep=1pt,itemsep=1pt}
+\setlist[itemize]{leftmargin=12pt,topsep=2pt,parsep=0pt,itemsep=0pt}
+\setlist[itemize,2]{label=--,leftmargin=10pt,topsep=1pt,itemsep=0pt}
 \setlength{\parskip}{2pt}
 \pagestyle{empty}
 \begin{document}
@@ -19,24 +19,31 @@
 \href{https://benjaminschindler.vercel.app}{benjaminschindler.vercel.app} $\cdot$ \href{https://github.com/BenjaSchindler}{github.com/BenjaSchindler} $\cdot$ \href{https://www.linkedin.com/in/benjamin-schindler-92881a2b2/}{LinkedIn}
 \end{center}
 \section*{Perfil}
-Ingeniero de IA con más de cuatro años llevando sistemas de IA a producción. Como CTO de Doctor911 sigo programando: construyo agentes, búsqueda RAG y servidores MCP, y defino cómo se evalúan y monitorean. Mi portafolio tiene un agente en vivo con evals públicas, y mi paper sobre aumento de datos con LLMs fue aceptado en IEEE LACCI 2026.
+Ingeniero de IA con más de cuatro años de experiencia. Desarrollo sistemas multiagente en Itaú, colaboro con Doctor911 como freelance e investigo cómo los modelos de lenguaje almacenan y transfieren información.
 \section*{Experiencia}
+\textbf{Itaú} $\cdot$ \textit{Senior AI Engineer} \hfill Nov 2026 -- Presente
+\begin{itemize}
+\item Diseño e implemento arquitecturas de IA agéntica para sistemas internos con estrictos controles de seguridad.
+\item Uso A2A para comunicar agentes, MCP para conectar herramientas y gateways para gestionar las conexiones.
+\item Configuro el contexto de la IA para que los ingenieros de software trabajen con información propia de cada entorno.
+\end{itemize}
 \textbf{Doctor911} $\cdot$ Healthtech chilena de telemedicina, atención a domicilio y exámenes \hfill Mar 2025 -- Presente\\
-\textit{Chief Technology Officer (CTO)} \hfill \textit{Ene 2026 -- Presente}
+\textit{AI Engineer freelance} \hfill \textit{Nov 2026 -- Presente}\\
+\textit{Chief Technology Officer (CTO)} \hfill \textit{Ene 2026 -- Nov 2026}
 \begin{itemize}
 \item Los productos de IA que desarrollé contribuyeron al crecimiento de 10$\times$ del tráfico web y a la rentabilidad.
-\item Construí búsqueda RAG en Vertex AI que respeta los permisos de cada usuario.
-\item Construí evals pre-producción con golden datasets para RAG y agentes (recall@k, faithfulness, tiempo de ejecución) con los que se prueba cada cambio de modelo o de flujo.
-\item Construí un servidor MCP que conecta agentes con el RAG y herramientas internas, y unifica GPT, Claude y Gemini.
-\item Desarrollé un agente de voz con Gemini Live que recomienda, da soporte y orienta sobre productos en una sola pantalla.
-\item Desarrollé un sistema que lee resultados de exámenes con Cloud Vision OCR y, si hay valores fuera de rango, orienta sobre qué especialista y consulta tomar.
-\item Lidero a dos ingenieros y un diseñador UX/UI, y defino los estándares de observabilidad y CI/CD.
+\item Implementé búsqueda RAG en Vertex AI con permisos por usuario.
+\item Construí un servidor MCP que conecta agentes con RAG y herramientas internas, y unifica GPT, Claude y Gemini.
+\item Evalué RAG y agentes antes de cada entrega con casos de referencia, recall@k, fidelidad y tiempo de ejecución.
+\item Desarrollé un agente de voz con Gemini Live para recomendar productos y resolver dudas.
+\item Usé Cloud Vision OCR para leer exámenes y orientar al paciente a un especialista ante valores fuera de rango.
+\item Lideré a dos ingenieros y un diseñador UX/UI y definí los estándares de observabilidad y CI/CD.
 \end{itemize}
 \textit{Ingeniero de IA} \hfill \textit{Mar 2025 -- Ene 2026}
 \begin{itemize}
 \item Construí la plataforma conversacional con LangGraph y FastAPI: cuatro agentes de WhatsApp (onboarding, ventas, soporte y despacho) y dos agentes web con más de 19.000 mensajes y un router semántico de unos 100 ms.
-\item Integré Meta Flows, catálogos y pagos con Transbank; combiné agentes con reglas de negocio y revisión médica.
-\item Construí la búsqueda híbrida del catálogo para los agentes web (embeddings y BM25 fusionados con RRF), y recomendadores de exámenes con XGBoost y RAG compartidos como herramienta por todos los agentes.
+\item Integré Meta Flows, catálogos y pagos con Transbank junto con reglas de negocio y revisión médica.
+\item Integré búsqueda híbrida (embeddings y BM25 con RRF) y recomendadores de exámenes con XGBoost y RAG.
 \item Desplegué en GCP Cloud Run con monitoreo, protección de datos personales y mitigación de prompt injection.
 \end{itemize}
 \textbf{WiseConn Latam} $\cdot$ Tecnología de riego para agricultores de Latinoamérica y EE.\,UU. \hfill Sep 2024 -- Mar 2025\\
@@ -53,15 +60,16 @@ Ingeniero de IA con más de cuatro años llevando sistemas de IA a producción. 
 \item Desarrollé APIs en Python sobre PostgreSQL con pruebas automatizadas.
 \end{itemize}
 \section*{Proyectos para clientes}
-\textbf{MiAutoCheck}: Tasación de vehículos usados. Un agente de visión evalúa las fotos, cinco agentes investigan el mercado en paralelo y un supervisor genera el informe PDF. Una tasación de 30--60 minutos pasó a ser una llamada de API de 3 minutos; cerca del 90\,\% de los informes se aprobó sin cambios importantes en un conjunto de validación.
+\textbf{MiAutoCheck}. Un agente visual, cinco de investigación de mercado y un supervisor redujeron la tasación de autos de 30--60 a 3 minutos. En validación se aprobó cerca del 90\,\% de los informes PDF sin cambios importantes.
 
 \textbf{EPE}: Funciones de IA para bienestar laboral, con detección de crisis y ocultamiento de datos personales. Prompts versionados con pruebas A/B, LLM-as-judge con monitoreo de drift y Langfuse.
 \section*{Educación y publicaciones}
 \textbf{Magíster en Ciencia de Datos} $\cdot$ U. Adolfo Ibáñez $\cdot$ Tesis con Distinción Máxima\\
 \textbf{Ingeniería Civil Informática e Ingeniería Civil Industrial} (doble título) $\cdot$ U. Adolfo Ibáñez\\
-Paper: \href{https://arxiv.org/abs/2608.13866}{\textit{Geometric Filtering of LLM-Generated Samples for Few-Shot Text Classification}}, aceptado en IEEE LACCI 2026.
+\href{https://arxiv.org/abs/2612.15723}{\textit{Teach One Model, Read It in Another}} $\cdot$ arXiv:2612.15723 (2026)\\
+\href{https://arxiv.org/abs/2608.13866}{\textit{Geometric Filtering of LLM-Generated Samples for Few-Shot Text Classification}}, aceptado en IEEE LACCI 2026.
 \section*{Herramientas e idiomas}
-\textbf{Agentes y búsqueda:} LangGraph, LangChain, MCP, RAG, búsqueda híbrida, Vertex AI Search, pgvector.\\
+\textbf{Agentes y búsqueda:} LangGraph, LangChain, A2A, MCP, RAG, búsqueda híbrida, Vertex AI Search, pgvector.\\
 \textbf{Evals y observabilidad:} golden datasets, recall@k, faithfulness, LLM-as-judge, pruebas A/B de prompts, Langfuse.\\
 \textbf{Modelos:} OpenAI, Anthropic, Gemini (incl. Live), PyTorch, XGBoost.\\
 \textbf{Desarrollo y cloud:} Python, TypeScript, SQL, FastAPI, Next.js, PostgreSQL, Docker, CI/CD, GCP, AWS, Azure.\\

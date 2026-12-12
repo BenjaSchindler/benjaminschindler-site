@@ -16,7 +16,7 @@ Single-page portfolio with responsive diagrams, project examples, and thesis res
 | Section | Visualization |
 |---|---|
 | Hero | Static introduction with restrained entry transitions |
-| Doctor911 | OneClinik recorded-video consultations first, with tabs for WhatsApp agents, PrexX Web search/recommendations/authenticated support, and the internal RAG/MCP workflow |
+| Doctor911 | OneClinik recorded-video consultations first, with tabs for WhatsApp agents, web agent search/recommendations/authenticated support, and the internal RAG/MCP workflow |
 | WiseConn | A clearly labeled simulated forecast, with days relative to today |
 | Unitti | Animated monthly-close comparison and an expandable SQL example with fictional data |
 | Master's thesis | Five methods, including illustrative soft weighting, alongside reported benchmark results |
@@ -49,7 +49,7 @@ npm start
 4. First deploy publishes to `<repo-name>.vercel.app`.
 5. Push to `main` to redeploy; PRs get preview URLs.
 
-The portfolio renders without environment variables. The agent uses `/api/agent` and requires `OPENAI_API_KEY` for live answers; otherwise it serves labeled examples.
+The portfolio renders without environment variables. The agent uses `/api/agent` and requires `OPENAI_API_KEY` for live answers; otherwise it searches the bilingual CV index and labels the result. The four illustrated cases and the example job comparison work without a key.
 
 The default model is `gpt-6-luna` (Responses API, reasoning `none`). `AGENT_MODEL` can override it; check that deployment settings do not pin an older model. See `.env.example`.
 
@@ -108,4 +108,4 @@ your final paper diverges.
 
 Practice diagrams show project workflows without invented scores. The forecasting chart and thesis scatter use explicitly labeled simulated data; the thesis results bars use the reported benchmark values.
 
-Run `npm run build` and `npm run evals` against a server with `EVAL_KEY` configured. The 16 agent cases check grounding, scope, language, matching, and concise tours. The suite publishes the model and test date in `public/evals.json`.
+Run `npm run build` and `npm run evals` against a server with `EVAL_KEY` configured. The live cases check grounding, scope, language, citations, matching, and concise tours. Run `npm run test:evals` for offline checks using in-process Responses API fixtures. The suite publishes the model and test date in `public/evals.json`.

@@ -5,10 +5,10 @@
 \usepackage{geometry,enumitem,titlesec,parskip,microtype}
 \usepackage[hidelinks]{hyperref}
 \geometry{left=0.5in,right=0.5in,top=0.4in,bottom=0.4in}
-\titlespacing*{\section}{0pt}{7pt}{3pt}
+\titlespacing*{\section}{0pt}{6pt}{2pt}
 \titleformat{\section}{\normalfont\large\bfseries}{}{0pt}{}
-\setlist[itemize]{leftmargin=12pt,topsep=2pt,parsep=0pt,itemsep=1pt}
-\setlist[itemize,2]{label=--,leftmargin=10pt,topsep=1pt,itemsep=1pt}
+\setlist[itemize]{leftmargin=12pt,topsep=2pt,parsep=0pt,itemsep=0pt}
+\setlist[itemize,2]{label=--,leftmargin=10pt,topsep=1pt,itemsep=0pt}
 \setlength{\parskip}{2pt}
 \pagestyle{empty}
 \begin{document}
@@ -19,24 +19,31 @@
 \href{https://benjaminschindler.vercel.app}{benjaminschindler.vercel.app} $\cdot$ \href{https://github.com/BenjaSchindler}{github.com/BenjaSchindler} $\cdot$ \href{https://www.linkedin.com/in/benjamin-schindler-92881a2b2/}{LinkedIn}
 \end{center}
 \section*{Profile}
-AI engineer with over four years of experience shipping AI systems to production. As CTO at Doctor911 I stay hands-on: I build agents, retrieval systems, and MCP servers, and set how we evaluate and monitor them. My portfolio runs a live agent with public evals, and my paper on LLM data augmentation was accepted at IEEE LACCI 2026.
+AI engineer with over four years of experience building production systems. I develop multi-agent systems at Itaú and work with Doctor911 as a freelance AI engineer. I also study how language models store and transfer facts.
 \section*{Experience}
+\textbf{Itaú} $\cdot$ \textit{Senior AI Engineer} \hfill Nov 2026 -- Present
+\begin{itemize}
+\item Design and implement agentic AI architectures for internal systems under strict security controls.
+\item Use A2A for agent communication, MCP for tool access and gateways to manage connections.
+\item Tailor the context AI tools receive to each development environment to support software engineers.
+\end{itemize}
 \textbf{Doctor911} $\cdot$ Chilean healthtech: telemedicine, at-home care, and lab exams \hfill Mar 2025 -- Present\\
-\textit{Chief Technology Officer (CTO)} \hfill \textit{Jan 2026 -- Present}
+\textit{Freelance AI Engineer} \hfill \textit{Nov 2026 -- Present}\\
+\textit{Chief Technology Officer (CTO)} \hfill \textit{Jan 2026 -- Nov 2026}
 \begin{itemize}
 \item The AI products I built contributed to 10$\times$ web traffic growth and company profitability.
 \item Built RAG search on Vertex AI that respects each user's permissions.
-\item Built pre-production evals with golden datasets for RAG and agents (recall@k, faithfulness, agent runtime) to test every model or flow change before release.
+\item Tested RAG and agents before each release with reference datasets, recall@k, faithfulness and runtime checks.
 \item Built an MCP server that connects agents to RAG and internal tools, and unifies GPT, Claude, and Gemini.
 \item Built a Gemini Live voice agent that recommends, supports, and guides users through products on a single screen.
-\item Built a lab-results reader with Cloud Vision OCR that, when values fall outside normal ranges, points patients to the right specialist and consultation.
-\item Lead two engineers and a UX/UI designer, and set the standards for observability and CI/CD.
+\item Used Cloud Vision OCR to read lab results and direct patients to a specialist for out-of-range values.
+\item Led two engineers and a UX/UI designer, and set the standards for observability and CI/CD.
 \end{itemize}
 \textit{AI Engineer} \hfill \textit{Mar 2025 -- Jan 2026}
 \begin{itemize}
 \item Built the conversational AI platform with LangGraph and FastAPI: four WhatsApp agents (onboarding, sales, support, and fulfillment) and two web agents with over 19,000 messages handled and a $\sim$100 ms semantic intent router.
-\item Integrated Meta Flows, catalogs, and Transbank payments; combined agents with business rules and medical review.
-\item Built hybrid catalog search for the web agents (embeddings and BM25 fused with RRF), plus XGBoost and RAG exam recommenders shared as tools across every agent.
+\item Integrated Meta Flows, catalogs and Transbank payments with business rules and medical review.
+\item Combined hybrid catalog search (embeddings and BM25 with RRF) with XGBoost and RAG test recommendations.
 \item Deployed on GCP Cloud Run with production monitoring, personal-data protection, and prompt-injection mitigation.
 \end{itemize}
 \textbf{WiseConn Latam} $\cdot$ Irrigation technology for growers in Latin America and the US \hfill Sep 2024 -- Mar 2025\\
@@ -53,15 +60,16 @@ AI engineer with over four years of experience shipping AI systems to production
 \item Developed Python APIs over PostgreSQL with automated tests.
 \end{itemize}
 \section*{Client projects}
-\textbf{MiAutoCheck}: Used-vehicle valuation. A vision agent grades the photos, five agents research the market in parallel, and a supervisor writes the PDF report. A 30--60 minute appraisal became a 3-minute API call; about 90\% of reports were approved without material changes on a validation set.
+\textbf{MiAutoCheck}. One vision agent, five market research agents and a supervisor cut vehicle appraisal time from 30--60 to 3 minutes. About 90\% of PDF reports in validation were approved without material changes.
 
 \textbf{EPE}: AI features for workplace well-being, with crisis detection and personal-data redaction. Versioned prompts with A/B tests, LLM-as-judge with drift monitoring, and Langfuse.
 \section*{Education and publications}
 \textbf{Master of Science in Data Science} $\cdot$ U. Adolfo Ibáñez $\cdot$ Thesis with Maximum Distinction\\
 \textbf{Software Engineering and Industrial Engineering} (double degree) $\cdot$ U. Adolfo Ibáñez\\
-Paper: \href{https://arxiv.org/abs/2608.13866}{\textit{Geometric Filtering of LLM-Generated Samples for Few-Shot Text Classification}}, accepted at IEEE LACCI 2026.
+\href{https://arxiv.org/abs/2612.15723}{\textit{Teach One Model, Read It in Another}} $\cdot$ arXiv:2612.15723 (2026)\\
+\href{https://arxiv.org/abs/2608.13866}{\textit{Geometric Filtering of LLM-Generated Samples for Few-Shot Text Classification}}, accepted at IEEE LACCI 2026.
 \section*{Tools and languages}
-\textbf{Agents and retrieval:} LangGraph, LangChain, MCP, RAG, hybrid search, Vertex AI Search, pgvector.\\
+\textbf{Agents and retrieval:} LangGraph, LangChain, A2A, MCP, RAG, hybrid search, Vertex AI Search, pgvector.\\
 \textbf{Evals and observability:} golden datasets, recall@k, faithfulness, LLM-as-judge, prompt A/B tests, Langfuse.\\
 \textbf{Models:} OpenAI, Anthropic, Gemini (incl. Live), PyTorch, XGBoost.\\
 \textbf{Development and cloud:} Python, TypeScript, SQL, FastAPI, Next.js, PostgreSQL, Docker, CI/CD, GCP, AWS, Azure.\\

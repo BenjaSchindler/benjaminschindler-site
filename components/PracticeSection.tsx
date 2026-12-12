@@ -3,22 +3,36 @@ import { useData, type PracticeArea } from "@/lib/data";
 import { useT } from "@/lib/i18n";
 import { SectionHeader } from "./SectionHeader";
 import { useViewMode } from "@/lib/ViewMode";
-import {
-  HarnessDiagram,
-  PromptDiffDiagram,
-  RetrievalDiagram,
-  EvalGateDiagram,
-} from "./viz/PracticeDiagrams";
+import dynamic from "next/dynamic";
+import { useLanguage } from "@/lib/Language";
+import { DiagramDisclosure } from "./DiagramDisclosure";
 
-const DIAGRAMS: Record<PracticeArea["id"], React.ComponentType> = {
-  harness: HarnessDiagram,
-  prompts: PromptDiffDiagram,
-  retrieval: RetrievalDiagram,
-  evals: EvalGateDiagram,
-};
+const DIAGRAMS = {
+  harness: {
+    Diagram: dynamic(() => import("./viz/PracticeDiagrams").then((m) => m.HarnessDiagram)),
+    es: "Cómo se deriva una solicitud",
+    en: "How a request gets routed",
+  },
+  prompts: {
+    Diagram: dynamic(() => import("./viz/PracticeDiagrams").then((m) => m.PromptDiffDiagram)),
+    es: "Cómo se asigna un prompt en una prueba A/B",
+    en: "How an A/B test assigns a prompt",
+  },
+  retrieval: {
+    Diagram: dynamic(() => import("./viz/PracticeDiagrams").then((m) => m.RetrievalDiagram)),
+    es: "Qué documentos puede consultar el agente",
+    en: "Which documents the agent can access",
+  },
+  evals: {
+    Diagram: dynamic(() => import("./viz/PracticeDiagrams").then((m) => m.EvalGateDiagram)),
+    es: "Cómo se comparan las respuestas de A y B",
+    en: "How responses from A and B compare",
+  },
+} satisfies Record<PracticeArea["id"], { Diagram: React.ComponentType; es: string; en: string }>;
 
 // Technical view only — the concise résumé keeps its shorter section list.
 export function PracticeSection() {
+  const { lang } = useLanguage();
   const { detailed } = useViewMode();
   const { practice } = useData();
   const t = useT();
@@ -26,44 +40,33 @@ export function PracticeSection() {
   if (!detailed) return null;
 
   return (
-    <section id="practice" className="py-20 sm:py-28 px-6 sm:px-8">
-      <div className="max-w-5xl mx-auto">
-        <SectionHeader
-          index="05"
-          title={t.section.practiceTitle}
-          subtitle={t.section.practiceSubtitle}
-        />
+    <section id="practice" className="page-width portfolio-section">
+      <SectionHeader title={t.section.practiceTitle} />
 
-        <div className="mt-8 grid md:grid-cols-2 gap-6">
-          {practice.map((p) => {
-            const Diagram = DIAGRAMS[p.id];
-            return (
-              <article
-                key={p.id}
-                className="flex flex-col p-5 rounded border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)]/30 transition-colors"
-              >
-                <p className="mb-2 text-xs font-medium tracking-wide text-[var(--accent-cyan)]">{p.project}</p>
-                <h3 className="text-lg font-semibold text-[var(--foreground)]">
-                  {p.title}
-                </h3>
-                <p className="mt-1.5 text-[13px] leading-relaxed text-[var(--foreground-dim)]">
-                  {p.definition}
-                </p>
-                <div className="mt-4">
+      <div className="technical-grid">
+        {practice.map((p) => {
+          const { Diagram, [lang]: label } = DIAGRAMS[p.id];
+          return (
+            <article key={p.id}>
+              <p className="mb-2 text-xs font-medium tracking-wide text-[var(--accent-warm)]">{p.project}</p>
+              <h3 className="text-lg font-semibold text-[var(--foreground)]">{p.title}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-[var(--foreground-dim)]">{p.definition}</p>
+              <ul className="mt-4 space-y-1.5 text-sm text-[var(--foreground-dim)] leading-relaxed">
+                {p.evidence.map((e, i) => (
+                  <li key={i} className="flex gap-2">
+                    <span className="mt-2 size-1 rounded-full bg-sun shrink-0" />
+                    <span>{e}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-2">
+                <DiagramDisclosure label={label}>
                   <Diagram />
-                </div>
-                <ul className="mt-4 space-y-1.5 text-[13px] text-[var(--foreground-dim)] leading-relaxed">
-                  {p.evidence.map((e, i) => (
-                    <li key={i} className="flex gap-2">
-                      <span className="mt-2 size-1 rounded-full bg-[var(--accent)] shrink-0" />
-                      <span>{e}</span>
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            );
-          })}
-        </div>
+                </DiagramDisclosure>
+              </div>
+            </article>
+          );
+        })}
       </div>
     </section>
   );

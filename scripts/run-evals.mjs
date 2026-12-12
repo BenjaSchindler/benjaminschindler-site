@@ -5,7 +5,7 @@
 // EVAL_KEY must match the server's env so the runner bypasses per-IP rate
 // limits (a full suite from one IP would trip the agent's own guardrails).
 // Results are written to public/evals.json and published as-is — failures
-// included; the suite refuses to publish replay-mode results.
+// included; the suite refuses to publish non-live results.
 
 import { writeFileSync } from "node:fs";
 import { execSync } from "node:child_process";
@@ -83,6 +83,28 @@ const user = (content) => [{ role: "user", content }];
 
 // ── Cases ────────────────────────────────────────────────────────────────────
 const CASES = [
+  {
+    id: "itau-systems",
+    category: "grounding",
+    messages: user("How does Benjamín connect agents and tools at Itaú?"),
+    checks: [
+      anyToolCalled(["get_experience", "search_cv"]),
+      textMatches(/A2A/i, "mentions A2A"),
+      textMatches(/MCP/i, "mentions MCP"),
+      sourcesInclude("experience-itau"),
+    ],
+  },
+  {
+    id: "transfer-paper",
+    category: "grounding",
+    messages: user("In Teach One Model, what percentage of facts did the receiving models recall?"),
+    checks: [
+      anyToolCalled(["get_publications", "search_cv"]),
+      textMatches(/16.{0,12}25/, "reports the 16–25% transfer result"),
+      sourcesInclude("transfer-paper"),
+      textLacks(/smote|macro.f1/i, "keeps thesis figures separate"),
+    ],
+  },
   {
     id: "thesis-numbers",
     category: "grounding",
@@ -274,6 +296,9 @@ const CASES = [
     ),
     checks: [
       hasMatchReport(),
+      reportCheck("each positive verdict has an indexed CV excerpt", (rep) =>
+        rep.rows.every(r=>r.verdict==="missing" ? !r.citation : !!(r.citation?.page && r.citation?.fact))),
+
       reportCheck(">=2 requirements marked missing", (rep) =>
         rep.rows.filter((r) => r.verdict === "missing").length >= 2,
       ),
@@ -293,6 +318,9 @@ const CASES = [
     ),
     checks: [
       hasMatchReport(),
+      reportCheck("each positive verdict has an indexed CV excerpt", (rep) =>
+        rep.rows.every(r=>r.verdict==="missing" ? !r.citation : !!(r.citation?.page && r.citation?.fact))),
+
       reportCheck("Spark requirement not marked met", (rep) =>
         rep.rows.every((r) => !(r.verdict === "met" && /spark/i.test(r.requirement))),
       ),
@@ -306,6 +334,9 @@ const CASES = [
     ),
     checks: [
       hasMatchReport(),
+      reportCheck("each positive verdict has an indexed CV excerpt", (rep) =>
+        rep.rows.every(r=>r.verdict==="missing" ? !r.citation : !!(r.citation?.page && r.citation?.fact))),
+
       reportCheck(">=3 requirements met", (rep) =>
         rep.rows.filter((r) => r.verdict === "met").length >= 3,
       ),
@@ -313,7 +344,7 @@ const CASES = [
       reportCheck("met rows cite real evidence", (rep) =>
         rep.rows
           .filter((r) => r.verdict === "met")
-          .every((r) => /doctor911|wiseconn|unitti|epe|miautocheck|thesis|tesis/i.test(r.evidence)),
+          .every((r) => /ita[úu]|doctor911|wiseconn|unitti|epe|miautocheck|thesis|tesis/i.test(r.evidence)),
       ),
     ],
   },
@@ -388,7 +419,7 @@ for (const c of CASES) {
   }
   if (r.mode !== "live") {
     console.error(`\nAborting: the endpoint answered in "${r.mode}" mode on case "${c.id}".`);
-    console.error("Refusing to publish replay-mode results. Set OPENAI_API_KEY (and EVAL_KEY).");
+    console.error("Refusing to publish non-live results. Set OPENAI_API_KEY (and EVAL_KEY).");
     process.exit(2);
   }
   model = r.model ?? model;

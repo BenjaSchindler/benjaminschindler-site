@@ -5,6 +5,7 @@ export type Lang = "en" | "es";
 export type Role = {
   company: string;
   title: string;
+  current?: boolean;
   period: string;
   bullets: string[];
   viz?: "forecasting" | "agent-graph" | "nl2sql";
@@ -12,10 +13,11 @@ export type Role = {
 };
 
 export type Experience = {
-  systems?: Project[];
+  systems?: (Project & { id: "oneclinik" | "web" })[];
   company: string;
   period: string;
-  impact: string;
+  impact?: string;
+  summary?: string;
   highlights?: string[];
   roles: Role[];
   viz?: "forecasting" | "agent-graph" | "nl2sql";
@@ -33,7 +35,6 @@ export type Profile = {
   linkedin: string;
   github: string;
   bio: string;
-  tags: string[];
 };
 
 export type Education = {
@@ -74,16 +75,20 @@ export type ThesisResult = {
   isOurs: boolean;
 };
 
+export type Paper = {
+  title: string;
+  authors: string[];
+  date: string;
+  url: string;
+  pdfUrl: string;
+  codeUrl?: string;
+  venue: string;
+  summary: string;
+  details?: string;
+};
+
 export type Thesis = {
-  paper: {
-    title: string;
-    authors: string[];
-    date: string;
-    url: string;
-    pdfUrl: string;
-    venue: string;
-    summary: string;
-  };
+  paper: Paper;
   title: string;
   subtitle: string;
   advisor: string;
@@ -109,15 +114,70 @@ export type DataSet = {
   projects: Project[];
   practice: PracticeArea[];
   education: Education[];
+  transferPaper: Paper;
   thesis: Thesis;
   skills: Skills;
   languages: LanguagesList;
 };
 
+const transferPaper = {
+  title: "Teach One Model, Read It in Another: Moving Fine-Tuned Facts Between LLMs Without Training",
+  authors: ["Benjamín Schindler"],
+  date: "2026-12-09",
+  venue: "arXiv · Preprint",
+  url: "https://arxiv.org/abs/2612.15723",
+  pdfUrl: "https://arxiv.org/pdf/2612.15723",
+  codeUrl: "https://github.com/BenjaSchindler/teach-one-read-another",
+};
+
+function itauExperience(lang: Lang): Experience {
+  const es = lang === "es";
+  const period = es ? "Nov 2026 – Presente" : "Nov 2026 – Present";
+  return {
+    company: "Itaú",
+    period,
+    summary: es
+      ? "Diseño la arquitectura de sistemas internos de IA e implemento agentes que colaboran bajo estrictos controles de seguridad."
+      : "I design the architecture for internal AI systems and build agents that work together under strict security controls.",
+    highlights: es
+      ? [
+          "Conecto agentes entre sí con A2A y los integro con herramientas internas mediante MCP y gateways.",
+          "Adapto el contexto que recibe la IA a cada entorno de desarrollo para facilitar el trabajo de los ingenieros de software.",
+        ]
+      : [
+          "I connect agents to one another via A2A and to internal tools through MCP and gateways.",
+          "I give AI tools context specific to each development environment to support software engineers.",
+        ],
+    stack: ["A2A", "MCP", "Gateways"],
+    roles: [{
+      company: "Itaú",
+      title: "Senior AI Engineer",
+      current: true,
+      period,
+      bullets: es
+        ? [
+            "Defino y aplico arquitecturas de IA agéntica para sistemas internos con requisitos estrictos de seguridad.",
+            "Implemento sistemas multiagente con A2A para la comunicación entre agentes, MCP para el acceso a herramientas y gateways para gestionar las conexiones.",
+            "Configuro qué contexto reciben las herramientas de IA según el entorno en el que trabajan los ingenieros de software.",
+          ]
+        : [
+            "I define and implement agentic AI architectures for internal systems with strict security requirements.",
+            "I build multi-agent systems using A2A for communication between agents, MCP for tool access and gateways to manage connections.",
+            "I configure what context AI tools receive based on the environment software engineers are working in.",
+          ],
+    }],
+  };
+}
+
 // English
 const dataEn: DataSet = {
+  transferPaper: {
+    ...transferPaper,
+    summary: "I taught a language model facts about fictional people and transferred its internal representations to other models. Without additional training, those models recalled 16–25% of the facts, compared with at most 10% in control tests.",
+    details: "I trained LoRA adapters to classify statements as true or false, then mapped the activations at each name into another model. I counted a fact as recalled when the taught value ranked first among 32 options. The transfer narrowly met the preregistered criteria.",
+  },
   "profile": {
-    "name": "Benjamin Schindler",
+    "name": "Benjamín Schindler",
     "title": "Senior AI Engineer",
     "subtitle": "Master of Science in Data Science",
     "location": "Santiago, Chile",
@@ -125,44 +185,38 @@ const dataEn: DataSet = {
     "phone": "+56 9 5627 9434",
     "linkedin": "https://www.linkedin.com/in/benjamin-schindler-92881a2b2/",
     "github": "https://github.com/BenjaSchindler",
-    "bio": "I'm an AI engineer and CTO at Doctor911, where I lead a three-person product team. I build AI assistants, RAG search systems, and tools that automate business tasks.",
-    "tags": [
-      "Agentic systems",
-      "RAG",
-      "Production AI",
-      "Multi-agent",
-      "LangGraph",
-      "ML",
-      "Data Science"
-    ]
+    "bio": "I build secure multi-agent systems and work with Doctor911 as a freelance AI engineer. I also study how language models store and transfer facts."
   },
   "experience": [
+    itauExperience("en"),
     {
       "company": "Doctor911",
       "period": "Mar 2025 – Present",
-      "impact": "Built the AI products that contributed to 10× web traffic growth and company profitability.",
+      "impact": "Our AI products contributed to a tenfold increase in web traffic and to company profitability.",
+      "summary": "As CTO, I led a three-person product team. I built four assistants for WhatsApp and two for the website. The two web assistants have handled over 19,000 messages.",
       "highlights": [
-        "OneClinik: recorded-video consultations, PrexX-assisted medical review, and video replies in the patient portal.",
-        "Internal RAG assistant with permission-aware search across company knowledge.",
-        "Internal agent for team coordination and recurring operational tasks; MCP tools for Asana ticket management."
+        "With OneClinik, patients record a question and receive a video reply from a doctor.",
+        "I built an internal search tool that respects each employee’s permissions across Drive, Gmail, Jira and Asana."
       ],
       "systems": [
         {
+          "id": "oneclinik",
           "name": "OneClinik",
           "context": "Doctor911",
           "tagline": "Asynchronous video consultations on the web",
-          "description": "Patients record their questions. A doctor reviews the case with PrexX support and replies with a video and notes in the patient portal.",
-          "stack": ["Next.js", "React", "Supabase", "PrexX"],
+          "description": "Patients record their questions. The agent summarizes the case. A doctor reviews it and replies with a video and notes in the patient portal.",
+          "stack": ["Next.js", "React", "Supabase"],
           "highlights": [
             "Video recording, case review, and replies in one workflow.",
-            "PrexX prepares a summary for the doctor to review.",
+            "The agent prepares a summary for the doctor to review.",
             "WhatsApp and email notifications connect each stage."
           ]
         },
         {
-          "name": "PrexX Web",
+          "id": "web",
+          "name": "Web agent",
           "context": "Doctor911",
-          "tagline": "From a question to an action on the site",
+          "tagline": "Test search, recommendations and order tracking",
           "description": "Two agents handle catalog search and support. A separate service turns health profiles into explained test recommendations.",
           "stack": [
             "LangGraph",
@@ -192,18 +246,25 @@ const dataEn: DataSet = {
       "roles": [
         {
           "company": "Doctor911",
+          "title": "Freelance AI Engineer",
+          "current": true,
+          "period": "Nov 2026 – Present",
+          "bullets": []
+        },
+        {
+          "company": "Doctor911",
           "title": "Chief Technology Officer (CTO)",
-          "period": "Jan 2026 – Present",
+          "period": "Jan 2026 – Nov 2026",
           "bullets": [
-            "Lead a three-person product team: two engineers and one UX/UI designer.",
-            "Built an interactive Gemini Live voice agent that guides users on a single screen: recommendations, support, and product guidance.",
+            "Led a product team of two engineers and a UX/UI designer.",
+            "Built a Gemini Live voice assistant that answers product questions and makes recommendations.",
             "Built a lab-results reader with Cloud Vision OCR that, when values fall outside normal ranges, points patients to the right specialist and consultation.",
             "Built an internal RAG assistant with Vertex AI Search across Drive, Gmail, Jira, and Asana, respecting each user's access permissions.",
             "Added Vector Search over curated manuals, code, and policies, with a shared retrieval endpoint for agents.",
             "Built an internal agent for team coordination and recurring operational tasks.",
             "Developed an MCP server connecting agents to RAG and internal tools, including Asana ticket management, and unifying GPT, Claude, and Gemini behind one interface.",
-            "Built pre-production evals with golden datasets for RAG and agents (recall@k, faithfulness, agent runtime) to test every model or flow change before release.",
-            "Lead AI strategy at Doctor911, selected for ChileMass Emprende 2026."
+            "Before each release, I tested retrieval accuracy (recall@k), answer faithfulness and agent runtime against reference cases.",
+            "I led AI strategy at Doctor911, selected for ChileMass Emprende 2026."
           ]
         },
         {
@@ -223,7 +284,7 @@ const dataEn: DataSet = {
     {
       "company": "WiseConn Latam",
       "period": "Sep 2024 – Mar 2025",
-      "impact": "Deployed irrigation forecasting models on AWS and consolidated data across departments.",
+      "impact": "I built and deployed irrigation forecasting models on AWS and brought together data from several departments.",
       "viz": "forecasting",
       "stack": [
         "Transformers",
@@ -249,7 +310,7 @@ const dataEn: DataSet = {
     {
       "company": "Unitti",
       "period": "Jul 2022 – Jul 2024",
-      "impact": "Automated invoice processing: 85% without manual intervention; monthly close shortened from eight days to three.",
+      "impact": "I automated processing for 85% of invoices. The monthly close went from eight days to three.",
       "viz": "nl2sql",
       "stack": [
         "Python",
@@ -279,7 +340,7 @@ const dataEn: DataSet = {
       "name": "MiAutoCheck",
       "context": "Client work",
       "tagline": "Multimodal, multi-agent used-vehicle valuation API",
-      "description": "An API that combines vehicle photos and market research into a PDF valuation report.",
+      "description": "I built an API that estimates the value of a used car from photos and market prices, then generates a PDF report.",
       "stack": [
         "LangGraph",
         "FastAPI",
@@ -298,7 +359,7 @@ const dataEn: DataSet = {
       "name": "EPE",
       "context": "Client work",
       "tagline": "Workplace emotional well-being platform",
-      "description": "AI features for workplace well-being: emotion analysis and personalized exercises, with crisis detection and personal-data redaction.",
+      "description": "I built tools for a workplace well-being app that suggest exercises based on how people feel, flag signs of crisis and remove personal details.",
       "stack": [
         "FastAPI",
         "React Native",
@@ -381,8 +442,8 @@ const dataEn: DataSet = {
       "date": "2026-08-14",
       "url": "https://arxiv.org/abs/2608.13866",
       "pdfUrl": "https://arxiv.org/pdf/2608.13866",
-      "venue": "To appear at IEEE LACCI 2026",
-      "summary": "Extends the thesis evaluation to 13 datasets and over 6,700 configurations, with a +2.61 percentage-point gain in macro-F1 over SMOTE."
+      "venue": "IEEE LACCI 2026",
+      "summary": "We extended my thesis evaluation to 13 datasets and over 6,700 configurations. Geometric filtering improved macro-F1 by 2.61 percentage points over SMOTE."
     },
     "title": "Data Augmentation with LLMs",
     "subtitle": "Geometric Filtering for Few-shot Text Classification",
@@ -444,6 +505,8 @@ const dataEn: DataSet = {
       "XGBoost",
       "LangGraph",
       "LangChain",
+      "A2A",
+      "MCP",
       "RAG"
     ],
     "Cloud": [
@@ -492,53 +555,52 @@ const dataEn: DataSet = {
 
 // Español
 const dataEs: DataSet = {
+  transferPaper: {
+    ...transferPaper,
+    summary: "Enseñé a un modelo de lenguaje datos sobre personas ficticias. Al transferir sus representaciones internas a otros modelos, estos recordaron entre el 16 y el 25 % de los datos sin entrenamiento adicional. En las pruebas de control, el máximo fue del 10 %.",
+    details: "Entrené adaptadores LoRA para clasificar afirmaciones como verdaderas o falsas. Transferí las activaciones asociadas a cada nombre y medí si el modelo receptor ponía el dato aprendido en primer lugar entre 32 opciones. La transferencia cumplió por poco los criterios prerregistrados.",
+  },
   "profile": {
-    "name": "Benjamin Schindler",
-    "title": "Ingeniero de IA Senior",
+    "name": "Benjamín Schindler",
+    "title": "Senior AI Engineer",
     "subtitle": "Magíster en Ciencia de Datos",
     "location": "Santiago, Chile",
     "email": "benjamin.schindlerv@gmail.com",
     "phone": "+56 9 5627 9434",
     "linkedin": "https://www.linkedin.com/in/benjamin-schindler-92881a2b2/",
     "github": "https://github.com/BenjaSchindler",
-    "bio": "Soy ingeniero de IA y CTO en Doctor911, donde lidero un equipo de producto de tres personas. Desarrollo asistentes de IA, sistemas de búsqueda con RAG y herramientas para automatizar tareas del negocio.",
-    "tags": [
-      "Sistemas agénticos",
-      "RAG",
-      "IA en producción",
-      "Multi-agente",
-      "LangGraph",
-      "ML",
-      "Ciencia de datos"
-    ]
+    "bio": "Desarrollo sistemas multiagente seguros y colaboro con Doctor911 como ingeniero de IA freelance. También investigo cómo los modelos de lenguaje almacenan y transfieren información."
   },
   "experience": [
+    itauExperience("es"),
     {
       "company": "Doctor911",
       "period": "Mar 2025 – Presente",
-      "impact": "Desarrollé los productos de IA que contribuyeron al crecimiento de 10× del tráfico web y a la rentabilidad de la empresa.",
+      "impact": "Nuestros productos de IA contribuyeron a que el tráfico web se multiplicara por diez y a que la empresa alcanzara la rentabilidad.",
+      "summary": "Como CTO, lideré un equipo de producto de tres personas. Desarrollé cuatro asistentes para WhatsApp y dos para la web. Los asistentes web han atendido más de 19.000 mensajes.",
       "highlights": [
-        "OneClinik: consultas por video grabado, revisión médica con PrexX y respuesta en el portal del paciente.",
-        "Asistente RAG interno para consultar información de la empresa respetando los permisos de cada usuario.",
-        "Agente interno para coordinar al equipo y automatizar tareas operativas; herramientas MCP para gestionar tickets en Asana."
+        "En OneClinik, los pacientes graban su consulta y reciben la respuesta del médico en video.",
+        "Creé un buscador interno que respeta los permisos de cada persona en Drive, Gmail, Jira y Asana."
       ],
       "systems": [
         {
+          "id": "oneclinik",
           "name": "OneClinik",
           "context": "Doctor911",
           "tagline": "Videoconsultas asíncronas en la web",
-          "description": "El paciente graba su consulta. Un médico revisa el caso con apoyo de PrexX y responde con un video y notas en el portal del paciente.",
-          "stack": ["Next.js", "React", "Supabase", "PrexX"],
+          "description": "El paciente graba su consulta. El agente resume el caso. Un médico lo revisa y responde con un video y notas en el portal del paciente.",
+          "stack": ["Next.js", "React", "Supabase"],
           "highlights": [
             "Grabación, revisión del caso y respuesta en un mismo flujo.",
-            "PrexX prepara un resumen para la revisión del médico.",
+            "El agente prepara un resumen para la revisión del médico.",
             "Avisos por WhatsApp y correo conectan las etapas."
           ]
         },
         {
-          "name": "PrexX Web",
+          "id": "web",
+          "name": "Agente web",
           "context": "Doctor911",
-          "tagline": "De una pregunta a una acción en el sitio",
+          "tagline": "Búsqueda de exámenes, recomendaciones y seguimiento de pedidos",
           "description": "Dos agentes resuelven búsquedas y soporte. Un servicio aparte convierte el perfil de salud en recomendaciones de exámenes con una explicación.",
           "stack": [
             "LangGraph",
@@ -568,18 +630,25 @@ const dataEs: DataSet = {
       "roles": [
         {
           "company": "Doctor911",
+          "title": "AI Engineer freelance",
+          "current": true,
+          "period": "Nov 2026 – Presente",
+          "bullets": []
+        },
+        {
+          "company": "Doctor911",
           "title": "Chief Technology Officer (CTO)",
-          "period": "Ene 2026 – Presente",
+          "period": "Ene 2026 – Nov 2026",
           "bullets": [
-            "Lidero un equipo de producto de tres personas: dos ingenieros y un diseñador UX/UI.",
-            "Desarrollé un agente de voz con Gemini Live que guía al usuario en una sola pantalla: recomendaciones, soporte y orientación sobre productos.",
+            "Lideré un equipo de producto de dos ingenieros y un diseñador UX/UI.",
+            "Creé un asistente de voz con Gemini Live que responde preguntas sobre productos y ofrece recomendaciones.",
             "Desarrollé un sistema que lee resultados de exámenes con Cloud Vision OCR y, si hay valores fuera de rango, orienta sobre qué especialista y consulta tomar.",
             "Desarrollé un asistente RAG interno con Vertex AI Search sobre Drive, Gmail, Jira y Asana, respetando los permisos de cada usuario.",
             "Incorporé Vector Search para consultar manuales, código y políticas seleccionadas, con un endpoint de búsqueda compartido entre agentes.",
             "Construí un agente interno para coordinar al equipo y automatizar tareas operativas recurrentes.",
             "Desarrollé un servidor MCP que conecta agentes con RAG y herramientas internas, incluida la gestión de tickets en Asana, y unifica GPT, Claude y Gemini en una sola interfaz.",
-            "Construí evals pre-producción con golden datasets para RAG y agentes (recall@k, faithfulness, tiempo de ejecución) con los que se prueba cada cambio de modelo o de flujo.",
-            "Lidero la estrategia de IA de Doctor911, seleccionada para ChileMass Emprende 2026."
+            "Antes de publicar cada cambio, usé casos de referencia para medir la recuperación de documentos (recall@k), la fidelidad de las respuestas y el tiempo de ejecución.",
+            "Lideré la estrategia de IA de Doctor911, seleccionada para ChileMass Emprende 2026."
           ]
         },
         {
@@ -625,7 +694,7 @@ const dataEs: DataSet = {
     {
       "company": "Unitti",
       "period": "Jul 2022 – Jul 2024",
-      "impact": "Automaticé el procesamiento de facturas: 85% sin intervención manual y cierre mensual de ocho a tres días.",
+      "impact": "Automaticé el procesamiento del 85 % de las facturas. El cierre mensual pasó de ocho días a tres.",
       "viz": "nl2sql",
       "stack": [
         "Python",
@@ -655,7 +724,7 @@ const dataEs: DataSet = {
       "name": "MiAutoCheck",
       "context": "Proyecto para cliente",
       "tagline": "API multimodal y multiagente de tasación de autos usados",
-      "description": "Una API que combina fotografías del vehículo e información de mercado en un informe PDF de tasación.",
+      "description": "Desarrollé una API que estima el valor de un auto usado a partir de fotos y precios de mercado y genera un informe en PDF.",
       "stack": [
         "LangGraph",
         "FastAPI",
@@ -674,7 +743,7 @@ const dataEs: DataSet = {
       "name": "EPE",
       "context": "Proyecto para cliente",
       "tagline": "Plataforma de bienestar emocional laboral",
-      "description": "Funciones de IA para bienestar laboral: análisis de emociones y ejercicios personalizados, con detección de crisis y ocultamiento de datos personales.",
+      "description": "Desarrollé funciones para una aplicación de bienestar laboral que sugiere ejercicios según el estado de ánimo, detecta señales de crisis y oculta datos personales.",
       "stack": [
         "FastAPI",
         "React Native",
@@ -757,8 +826,8 @@ const dataEs: DataSet = {
       "date": "2026-08-14",
       "url": "https://arxiv.org/abs/2608.13866",
       "pdfUrl": "https://arxiv.org/pdf/2608.13866",
-      "venue": "Por publicarse en IEEE LACCI 2026",
-      "summary": "Amplía la evaluación de la tesis a 13 datasets y más de 6.700 configuraciones, con una mejora de 2,61 puntos porcentuales de macro-F1 frente a SMOTE."
+      "venue": "IEEE LACCI 2026",
+      "summary": "Ampliamos la evaluación de mi tesis a 13 conjuntos de datos y más de 6.700 configuraciones. El filtrado geométrico mejoró el macro-F1 en 2,61 puntos porcentuales frente a SMOTE."
     },
     "title": "Aumento de datos con LLMs",
     "subtitle": "Filtrado geométrico para clasificación con pocos ejemplos",
@@ -820,6 +889,8 @@ const dataEs: DataSet = {
       "XGBoost",
       "LangGraph",
       "LangChain",
+      "A2A",
+      "MCP",
       "RAG"
     ],
     "Cloud": [
