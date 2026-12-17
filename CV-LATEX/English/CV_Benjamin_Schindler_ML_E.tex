@@ -1,0 +1,81 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[utf8]{inputenc}
+
+\usepackage[T1]{fontenc}
+\usepackage{geometry,enumitem,titlesec,parskip,microtype}
+\usepackage[hidelinks]{hyperref}
+\geometry{left=0.5in,right=0.5in,top=0.4in,bottom=0.4in}
+\titlespacing*{\section}{0pt}{6pt}{2pt}
+\titleformat{\section}{\normalfont\large\bfseries}{}{0pt}{}
+\setlist[itemize]{leftmargin=12pt,topsep=2pt,parsep=0pt,itemsep=0pt}
+\setlist[itemize,2]{label=--,leftmargin=10pt,topsep=1pt,itemsep=0pt}
+\setlength{\parskip}{2pt}
+\pagestyle{empty}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Benjamin Schindler}\\[3pt]
+\textbf{Senior AI Engineer} $\cdot$ M.Sc. Data Science\\[4pt]
++56 9 5627 9434 $\cdot$ \href{mailto:benjamin.schindlerv@gmail.com}{benjamin.schindlerv@gmail.com} $\cdot$ Santiago, Chile\\[2pt]
+\href{https://benjaminschindler.vercel.app}{benjaminschindler.vercel.app} $\cdot$ \href{https://github.com/BenjaSchindler}{github.com/BenjaSchindler} $\cdot$ \href{https://www.linkedin.com/in/benjamin-schindler-92881a2b2/}{LinkedIn}
+\end{center}
+\section*{Profile}
+AI engineer with over four years building production systems. I've designed multi-agent systems, trained ML models and fine-tuned LLMs in banking, healthtech and agriculture. I'm always researching new ways to train and improve LLMs.
+\section*{Experience}
+\textbf{Itaú} $\cdot$ Largest bank in Latin America \hfill Nov 2026 -- Present\\
+\textit{Senior AI Engineer}
+\begin{itemize}
+\item Design and implement agentic AI architectures for internal systems under strict security controls.
+\item Use A2A for agent communication, MCP for tool access and gateways to manage connections.
+\item Adapt the context provided to AI tools to match each software engineer's development environment.
+\end{itemize}
+\textbf{Doctor911} $\cdot$ Chilean healthtech: telemedicine, at-home care, and lab exams \hfill Mar 2025 -- Nov 2026\\
+Part of CIC (Cambridge, MA) and Cambridge Tech Week (UK)\\
+\textit{Chief Technology Officer (CTO)} \hfill \textit{Jan 2026 -- Nov 2026}
+\begin{itemize}
+\item Built AI products that contributed to a tenfold increase in web traffic and to company profitability.
+\item My focus on AI helped the company get selected for ChileMass Emprende 2026 (Cambridge, MA).
+\item Built a RAG system on Vertex AI that limits search results to content each user can access.
+\item Tested RAG and agents before each release with reference datasets, recall@k, faithfulness and runtime checks.
+\item Built an MCP server that connects agents to RAG and internal tools, and unifies GPT, Claude and Gemini.
+\item Built a Gemini Live voice agent that recommends products and provides guided support on one screen.
+\item Used Cloud Vision OCR to read lab results and direct patients to a specialist for out-of-range values.
+\item Led two engineers and a UX/UI designer, and set the standards for observability and CI/CD.
+\end{itemize}
+\textit{AI Engineer} \hfill \textit{Mar 2025 -- Jan 2026}
+\begin{itemize}
+\item Built the conversational AI platform with LangGraph and FastAPI: four WhatsApp agents (onboarding, sales, support, and fulfillment) and two web agents with over 19,000 messages handled and a $\sim$100 ms semantic intent router.
+\item Integrated Meta Flows, catalogs and Transbank payments with business rules and medical review.
+\item Combined hybrid catalog search (embeddings and BM25 with RRF) with XGBoost and RAG test recommendations.
+% TODO: confirm method (LoRA?) and where it was hosted
+\item Fine-tuned MedGemma on clinical data using LoRA and self-hosted it on a GPU in production.
+\item Deployed on GCP Cloud Run with production monitoring, personal-data protection, and prompt-injection mitigation.
+\end{itemize}
+\textbf{WiseConn Latam} $\cdot$ Irrigation technology for growers in Latin America and the US \hfill Sep 2024 -- Mar 2025\\
+\textit{Data Science Intern}
+\begin{itemize}
+\item Trained and deployed CNN irrigation forecasting models and solar installation classifiers using SageMaker and S3.
+\item Led a cross-department data governance initiative that consolidated company data into shared pipelines.
+\end{itemize}
+\textbf{Unitti} $\cdot$ Cloud operations and cybersecurity services across Latin America \hfill Jul 2022 -- Jul 2024\\
+\textit{Jr AI Engineer}
+\begin{itemize}
+\item Automated reconciliation of about 800 invoices a month with a multimodal model and deterministic rules: 85\% needed no manual intervention. Monthly close fell from 8 days to 3. The automation saved about 110 hours a month.
+\item Built a natural-language-to-SQL app that let non-technical staff query the database directly.
+\item Developed Python APIs over PostgreSQL with automated tests.
+\end{itemize}
+\section*{Client projects}
+\textbf{MiAutoCheck}. One vision agent, five market research agents and a supervisor cut vehicle appraisal time from 30--60 to 3 minutes. About 90\% of PDF reports in validation were approved without material changes.
+
+\textbf{EPE}. Built AI features for workplace well-being, including crisis detection and personal data redaction. Used Langfuse, versioned and A/B tested prompts, and monitored drift alongside LLM-as-judge evaluations.
+\section*{Education and publications}
+\textbf{Master of Science in Data Science} $\cdot$ U. Adolfo Ibáñez $\cdot$ Thesis with Maximum Distinction\\
+\textbf{Software Engineering and Industrial Engineering} (double degree) $\cdot$ U. Adolfo Ibáñez\\
+\href{https://arxiv.org/abs/2612.15723}{\textit{Teach One Model, Read It in Another}} $\cdot$ arXiv:2612.15723 (2026) $\cdot$ Trained LoRA adapters for cross-model fact transfer\\
+\href{https://arxiv.org/abs/2608.13866}{\textit{Geometric Filtering of LLM-Generated Samples for Few-Shot Text Classification}}, accepted at IEEE LACCI 2026.
+\section*{Tools and languages}
+\textbf{Agents and retrieval:} LangGraph, LangChain, A2A, MCP, RAG, hybrid search, Vertex AI Search, pgvector.\\
+\textbf{Evals and observability:} golden datasets, recall@k, faithfulness, LLM-as-judge, prompt A/B tests, Langfuse.\\
+\textbf{ML tools and training:} PyTorch, Hugging Face, XGBoost, LoRA fine-tuning. \textbf{LLMs:} GPT, Claude, Gemini.\\
+\textbf{Development and cloud:} Python, TypeScript, SQL, FastAPI, Next.js, PostgreSQL, Docker, CI/CD, GCP, AWS, Azure.\\
+\textbf{Languages:} Spanish (native), English (advanced), German (basic).
+\end{document}
