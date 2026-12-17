@@ -426,7 +426,7 @@ const dataEn: DataSet = {
     },
     {
       "institution": "Universidad Adolfo Ibáñez",
-      "degree": "Software Engineering",
+      "degree": "Computer Science",
       "progress": 1
     },
     {
